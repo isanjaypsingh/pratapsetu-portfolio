@@ -1,4 +1,4 @@
-import{d as e,f as t,ft as n,i as r,lt as i,mt as a}from"./index-BhhlFMGP.js";import{I as o,O as s,b as c,x as l}from"./DesktopExperience-B7WYgBaE.js";var u=a(n(),1);function d(n,i){let a=n.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)??[],o=a[0]?.toLowerCase()??``,u=a.slice(1).map(e=>e.replace(/^["']|["']$/g,``)).join(` `),d=(e,t=i,n=!1)=>({output:e,cwd:t,clear:n}),{nodes:f}=t.getState();switch(o){case``:return d(``);case`help`:return d(`Available commands
+import{d as e,f as t,ft as n,i as r,lt as i,mt as a}from"./index-CT62-CBW.js";import{I as o,O as s,b as c,x as l}from"./DesktopExperience-CD7e2X5X.js";var u=a(n(),1);function d(n,i){let a=n.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)??[],o=a[0]?.toLowerCase()??``,u=a.slice(1).map(e=>e.replace(/^["']|["']$/g,``)).join(` `),d=(e,t=i,n=!1)=>({output:e,cwd:t,clear:n}),{nodes:f}=t.getState();switch(o){case``:return d(``);case`help`:return d(`Available commands
 
   help              Show this guide
   clear             Clear the terminal
