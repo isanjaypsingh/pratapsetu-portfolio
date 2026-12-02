@@ -1,0 +1,51 @@
+@theme {
+  --font-sans: 'Space Grotesk Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-accent: #087df0;
+}
+:root {
+  --font-sans: 'Space Grotesk Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --accent: #087df0;
+  --surface: #fafcfb;
+  --surface-secondary: #f0f3f1;
+  --surface-glass: rgb(247 250 248 / 95%);
+  --sidebar: rgb(235 240 237 / 96%);
+  --text: #25312c;
+  --text-muted: #5d6e65;
+  --line: rgb(43 67 53 / 10%);
+  --selection: #dfe9e3;
+  --shadow-window: 0 28px 80px -24px rgb(19 36 28 / 30%), 0 2px 8px rgb(19 36 28 / 5%);
+  --shadow-panel: 0 16px 50px -12px rgb(19 36 28 / 24%), inset 0 0 0 1px rgb(255 255 255 / 65%);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-window: 8px;
+  --radius-panel: 8px;
+  --radius-control: 5px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-lg: 17px;
+  --ease-mac: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 280ms;
+  --z-desktop: 0;
+  --z-dock: 500;
+  --z-menubar: 900;
+  --z-panel: 1000;
+  --z-modal: 2000;
+}
+.dark {
+  --surface: #242628;
+  --surface-secondary: #2c2e30;
+  --surface-glass: rgb(41 44 45 / 92%);
+  --sidebar: rgb(39 42 43 / 95%);
+  --text: #e9ebed;
+  --text-muted: #999fa3;
+  --line: rgb(220 225 230 / 12%);
+  --selection: #41474c;
+}
