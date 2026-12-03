@@ -36,6 +36,7 @@ protocol.registerSchemesAsPrivileged([
   },
 ])
 let mainWindow = null
+let assetBase = '/'
 let systemApproved = false
 const files = new Map()
 function assertSender(event) {
@@ -183,15 +184,24 @@ function createWindow() {
     systemApproved = false
     files.clear()
   })
-  void mainWindow.loadURL('pratapsetu://app/')
+  void mainWindow.loadURL(`pratapsetu://app${assetBase}`)
 }
-void app.whenReady().then(() => {
+void app.whenReady().then(async () => {
   const root = path.join(__dirname, '..', 'dist')
+  const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.webmanifest'), 'utf8'))
+  if (
+    typeof manifest.scope === 'string' &&
+    manifest.scope.startsWith('/') &&
+    !manifest.scope.startsWith('//') &&
+    manifest.scope.endsWith('/')
+  )
+    assetBase = manifest.scope
   protocol.handle('pratapsetu', async (request) => {
     try {
       if (!trustedURL(request.url)) return new Response('Forbidden', { status: 403 })
       const url = new URL(request.url)
-      let file = safeAssetPath(root, url.pathname)
+      if (!url.pathname.startsWith(assetBase)) return new Response('Not found', { status: 404 })
+      let file = safeAssetPath(root, `/${url.pathname.slice(assetBase.length)}`)
       const stat = await fs.stat(file).catch(() => null)
       if (!stat?.isFile()) {
         if (path.extname(url.pathname)) return new Response('Not found', { status: 404 })

@@ -5,6 +5,7 @@ import type { FileNode } from '../types'
 import { createMigratingStorage } from './storage'
 import { checkpoint } from '../persistence/revisions'
 import { reportStorageError } from '../persistence/database'
+import { assetUrl } from '../lib/assetUrl'
 
 interface FilesystemStore {
   readonly nodes: readonly FileNode[]
@@ -79,7 +80,7 @@ export function migrateFilesystem(persisted: unknown): { readonly nodes: readonl
       node.format === 'image' &&
       node.id === 'landscape' &&
       replacement.kind === 'file' &&
-      node.content.startsWith('/wallpapers/')
+      assetUrl(node.content).startsWith(assetUrl('/wallpapers/'))
     )
       return { ...node, name: replacement.name, content: replacement.content }
     return node

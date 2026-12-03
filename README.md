@@ -113,6 +113,8 @@ Earlier desktop-shell Lighthouse baseline, before the editor/storage expansion: 
 
 ## Deploy
 
+The configured GitHub Pages base is `/pratapsetu-portfolio/`, shared by the router, public asset helper, PWA manifest, and service-worker scope. Open the app at that subpath. Public images use `assetUrl(...)` from `src/lib/assetUrl.ts`, including older paths restored from IndexedDB/localStorage; icons and preloads in HTML use `%BASE_URL%`. Already-prefixed paths are not prefixed twice. External and embedded media URLs are not modified. The optional Electron wrapper reads the built manifest base and maps asset requests to the bundled files.
+
 Deploy `dist/` to a static host. Configure SPA fallback so non-asset routes (including `/desktop` and `/app/*`) serve `index.html`. Serve actual missing assets as 404 responses, not HTML. Enable HTTPS and Brotli/gzip compression; use long immutable caching for hashed `assets/*` files and revalidation for `index.html` and unversioned wallpapers. Vite's preview server is for local verification, not production hosting.
 
 No backend, environment variables, API keys, or network access are required after downloading the app. Safari search and favorites intentionally open external sites in a separate tab with opener isolation rather than attempting to bypass iframe restrictions.

@@ -34,6 +34,7 @@ import {
 } from '../store/device'
 import { DeviceDetails } from '../shared/DeviceDetails'
 import { WorkspaceTools } from './WorkspaceTools'
+import { assetUrl } from '../lib/assetUrl'
 
 const sections = [
   { id: 'appearance', name: 'Appearance', icon: Palette, color: '#3386ee' },
@@ -150,7 +151,10 @@ export default function Settings({ resourceId }: AppProps) {
                   className={cn('appearance-option', prefs.appearance === id && 'selected')}
                   onClick={() => prefs.update({ appearance: id })}
                 >
-                  <span className={cn('appearance-preview', `preview-${id}`)}>
+                  <span
+                    className={cn('appearance-preview', `preview-${id}`)}
+                    style={{ backgroundImage: `url(${assetUrl('/wallpapers/meadow.avif')})` }}
+                  >
                     <i />
                     <b />
                     <em />
@@ -199,7 +203,7 @@ export default function Settings({ resourceId }: AppProps) {
           <>
             <div
               className="wallpaper-current"
-              style={{ backgroundImage: `url(/wallpapers/${prefs.wallpaper}.avif)` }}
+              style={{ backgroundImage: `url(${assetUrl(`/wallpapers/${prefs.wallpaper}.avif`)})` }}
             >
               <span>
                 {wallpapers.find((entry) => entry.id === prefs.wallpaper)?.name}
@@ -214,7 +218,10 @@ export default function Settings({ resourceId }: AppProps) {
                   className={cn(prefs.wallpaper === wallpaper.id && 'selected')}
                   onClick={() => prefs.update({ wallpaper: wallpaper.id })}
                 >
-                  <img src={`/wallpapers/${wallpaper.id}.avif`} alt={wallpaper.location} />
+                  <img
+                    src={assetUrl(`/wallpapers/${wallpaper.id}.avif`)}
+                    alt={wallpaper.location}
+                  />
                   <span>{wallpaper.name}</span>
                 </button>
               ))}

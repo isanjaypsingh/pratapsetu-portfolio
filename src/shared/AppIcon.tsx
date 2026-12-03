@@ -2,6 +2,7 @@ import type { AppId, FileNode } from '../types'
 import { FileText, FileImage, FileAudio, File, Folder } from 'lucide-react'
 import { getApp } from '../app/registry'
 import { cn } from './utils'
+import { assetUrl } from '../lib/assetUrl'
 
 export function AppIcon({ id, size = 48 }: { readonly id: AppId; readonly size?: number }) {
   const { icon: Icon } = getApp(id)
@@ -39,7 +40,7 @@ export function FileIcon({ node, size = 60 }: { readonly node: FileNode; readonl
   if (node.format === 'image')
     return (
       <span className="image-file" style={{ width: size, height: size * 0.8 }}>
-        <img src={node.content} alt="" draggable={false} loading="lazy" />
+        <img src={assetUrl(node.content)} alt="" draggable={false} loading="lazy" />
       </span>
     )
   const Icon =

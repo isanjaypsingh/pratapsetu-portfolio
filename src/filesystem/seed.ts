@@ -1,4 +1,5 @@
 import type { FileNode } from '../types'
+import { assetUrl } from '../lib/assetUrl'
 
 const modified = '2026-11-28T10:00:00Z'
 const folder = (id: string, name: string, parentId: string | null, color = 'blue'): FileNode => ({
@@ -17,7 +18,17 @@ const file = (
   content: string,
   size = '4 KB',
   color = 'blue',
-): FileNode => ({ id, name, parentId, kind: 'file', format, content, size, modified, color })
+): FileNode => ({
+  id,
+  name,
+  parentId,
+  kind: 'file',
+  format,
+  content: format === 'image' || format === 'audio' ? assetUrl(content) : content,
+  size,
+  modified,
+  color,
+})
 
 export const seedFiles: readonly FileNode[] = [
   folder('home', 'sanjay', null),

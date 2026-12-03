@@ -17,6 +17,7 @@ import { useSystemAppearance } from '../hooks/useSystemAppearance'
 import { monitorDeviceStatus } from '../store/device'
 import { TextContextMenu } from '../shared/TextContextMenu'
 import { initializePwa } from '../pwa/install'
+import { assetUrl } from '../lib/assetUrl'
 
 export default function DesktopExperience() {
   const { appId } = useParams()
@@ -41,7 +42,7 @@ export default function DesktopExperience() {
     queryFn: () =>
       new Promise<string>((resolve, reject) => {
         const image = new Image()
-        const source = `/wallpapers/${settings.wallpaper}.avif`
+        const source = assetUrl(`/wallpapers/${settings.wallpaper}.avif`)
         image.onload = () => resolve(source)
         image.onerror = () => reject(new Error('Wallpaper unavailable'))
         image.src = source
@@ -116,7 +117,7 @@ export default function DesktopExperience() {
         <div
           className="wallpaper"
           style={{
-            backgroundImage: `url(${wallpaper ?? `/wallpapers/${settings.wallpaper}.avif`})`,
+            backgroundImage: `url(${assetUrl(wallpaper ?? `/wallpapers/${settings.wallpaper}.avif`)})`,
             filter: `brightness(${(settings.brightness / 100) * (settings.dynamicWallpaper && new Date().getHours() >= 18 ? 0.72 : 1)})`,
           }}
         />

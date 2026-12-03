@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { assetUrl } from '../lib/assetUrl'
 
 const base = {
   id: z.string().min(1).max(200),
@@ -81,7 +82,7 @@ export const backupSchema = z
       if (
         node.kind === 'file' &&
         (node.format === 'image' || node.format === 'audio') &&
-        !node.content.startsWith('/wallpapers/') &&
+        !assetUrl(node.content).startsWith(assetUrl('/wallpapers/')) &&
         !/^data:(image\/(png|jpeg|webp|avif)|audio\/(mpeg|wav|ogg));base64,/i.test(node.content)
       )
         context.addIssue({ code: 'custom', message: `Unsafe media URL for ${node.name}` })

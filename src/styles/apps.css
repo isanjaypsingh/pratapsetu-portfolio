@@ -649,7 +649,9 @@
   height: 83px;
   display: block;
   position: relative;
-  background: url('/wallpapers/meadow.avif') center/cover;
+  background-color: var(--surface-secondary);
+  background-position: center;
+  background-size: cover;
   border-radius: 7px;
   box-shadow: 0 0 0 1px var(--line);
   margin-bottom: 10px;

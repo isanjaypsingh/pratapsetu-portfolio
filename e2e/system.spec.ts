@@ -52,7 +52,7 @@ test('real capability data drives battery, connectivity and Bluetooth device sel
       bluetooth.dispatchEvent(new Event('availabilitychanged'))
     })
   })
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.locator('.menubar-battery')).toHaveAttribute(
     'aria-label',
     'Battery: 63% · On battery',
@@ -85,7 +85,7 @@ test('real capability data drives battery, connectivity and Bluetooth device sel
   await page
     .getByRole('button', { name: 'Close Control Center', exact: true })
     .click({ position: { x: 8, y: 8 } })
-  await page.goto('/app/settings')
+  await page.goto('./app/settings')
   await page.getByRole('button', { name: 'General', exact: true }).click()
   await expect(
     page.getByRole('region', { name: 'Device information' }).getByText('8', { exact: true }),
@@ -103,7 +103,7 @@ test('unsupported device APIs show honest unavailable states rather than simulat
       Object.defineProperty(navigator, property, { configurable: true, value: undefined })
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: true })
   })
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.locator('.menubar-battery')).toHaveAttribute(
     'aria-label',
     'Battery: Battery data unavailable',
@@ -127,7 +127,7 @@ test('selected text uses the workspace context menu and clipboard edits persist'
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.goto('/app/notes')
+  await page.goto('./app/notes')
   const editor = page.getByRole('textbox', { name: 'Note content' })
   await editor.fill('PratapSetu developer notes')
   await page.evaluate(() => {

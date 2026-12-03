@@ -18,13 +18,13 @@ async function openDockApp(page: Page, name: string): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByRole('heading', { name: 'Documents', exact: true })).toBeVisible()
 })
 
 test('homepage hosts the workspace and legacy desktop links redirect home', async ({ page }) => {
   await expect(page).toHaveURL(/\/$/)
-  await page.goto('/desktop')
+  await page.goto('./desktop')
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { name: 'Documents', exact: true })).toBeVisible()
 })
@@ -146,7 +146,7 @@ test('example applications lazy-load without runtime errors', async ({ page }) =
     ['about', '.about-app'],
   ]) {
     if (!id || !selector) throw new Error('Invalid application test fixture')
-    await page.goto(`/app/${id}`)
+    await page.goto(`./app/${id}`)
     await expect(page.locator(selector)).toBeVisible()
   }
   expect(errors).toEqual([])

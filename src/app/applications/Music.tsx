@@ -2,25 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import { Headphones, Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react'
 import { IconButton } from '../../shared/ui'
 import { useSettingsStore } from '../../store/settings'
+import { assetUrl } from '../../lib/assetUrl'
 
 const tracks = [
   {
     name: 'A quieter morning',
     artist: 'PratapSetu Sessions',
     frequency: 174,
-    image: '/wallpapers/meadow.avif',
+    image: assetUrl('/wallpapers/meadow.avif'),
   },
   {
     name: 'Along the coast',
     artist: 'PratapSetu Sessions',
     frequency: 220,
-    image: '/wallpapers/coast.avif',
+    image: assetUrl('/wallpapers/coast.avif'),
   },
   {
     name: 'Higher ground',
     artist: 'PratapSetu Sessions',
     frequency: 196,
-    image: '/wallpapers/mountains.avif',
+    image: assetUrl('/wallpapers/mountains.avif'),
   },
 ]
 export default function Music() {
@@ -73,7 +74,11 @@ export default function Music() {
         <Headphones size={17} />A LITTLE ROOM TO LISTEN
       </div>
       <div className="music-player">
-        <img className="album-art" src={track?.image} alt={track?.name} />
+        <img
+          className="album-art"
+          src={track ? assetUrl(track.image) : undefined}
+          alt={track?.name}
+        />
         <div className="music-detail">
           <p>PratapSetu SESSIONS · AMBIENT TONES</p>
           <h2>{track?.name}</h2>
@@ -133,7 +138,7 @@ export default function Music() {
             }}
           >
             <span>0{trackIndex + 1}</span>
-            <img src={entry.image} alt="" />
+            <img src={assetUrl(entry.image)} alt="" />
             <b>{entry.name}</b>
             <span>{entry.artist}</span>
             <Play size={14} />

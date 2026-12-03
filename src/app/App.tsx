@@ -14,7 +14,7 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <Tooltip.Provider delayDuration={450}>
           <PersistenceGate>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
               <Suspense
                 fallback={
                   <div className="boot-screen">

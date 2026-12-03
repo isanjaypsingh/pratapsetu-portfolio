@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
 test('workspace backups export, import, and restore durable files', async ({ page }, testInfo) => {
-  await page.goto('/app/settings')
+  await page.goto('./app/settings')
   await page.getByRole('button', { name: 'Workspace & data', exact: true }).click()
   await page.getByRole('button', { name: 'Create backup', exact: true }).click()
   await expect(
@@ -39,7 +39,7 @@ test('workspace backups export, import, and restore durable files', async ({ pag
 test('local upload imports user-selected source files and opens the syntax editor', async ({
   page,
 }) => {
-  await page.goto('/app/settings')
+  await page.goto('./app/settings')
   await page.getByRole('button', { name: 'Workspace & data', exact: true }).click()
   await page.getByLabel('Import local files', { exact: true }).setInputFiles({
     name: 'example.ts',
@@ -56,7 +56,7 @@ test('local upload imports user-selected source files and opens the syntax edito
 })
 
 test('code search and revision restoration preserve checkpoints', async ({ page }, testInfo) => {
-  await page.goto('/app/editor')
+  await page.goto('./app/editor')
   await page.getByRole('textbox', { name: 'New code file name', exact: true }).fill('demo.ts')
   await page.getByRole('button', { name: 'Create code file', exact: true }).click()
   const editor = page.getByRole('textbox', { name: 'Code editor content', exact: true })
@@ -78,7 +78,7 @@ test('code search and revision restoration preserve checkpoints', async ({ page 
 
 test('snapped windows switch with the keyboard and restore from IndexedDB', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('heading', { name: 'Documents', exact: true }).waitFor()
   await page.getByRole('button', { name: 'Open Spotlight', exact: true }).click()
   await page.getByRole('combobox', { name: 'Spotlight Search' }).fill('Terminal')
@@ -145,7 +145,7 @@ test('snapped windows switch with the keyboard and restore from IndexedDB', asyn
 test('user-approved browser handles import folders and save code back to the selected file', async ({
   page,
 }) => {
-  await page.goto('/app/settings')
+  await page.goto('./app/settings')
   await page.getByRole('button', { name: 'Workspace & data', exact: true }).click()
   await page.evaluate(async () => {
     const root = await navigator.storage.getDirectory()
@@ -207,8 +207,10 @@ test('user-approved browser handles import folders and save code back to the sel
 test('PWA installs through the browser event and opens uncached app routes offline', async ({
   page,
   context,
+  baseURL,
 }) => {
-  await page.goto('/app/settings')
+  if (!baseURL) throw new Error('Missing deployment base URL')
+  await page.goto('./app/settings')
   await page.getByRole('button', { name: 'Workspace & data', exact: true }).click()
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
@@ -231,24 +233,24 @@ test('PWA installs through the browser event and opens uncached app routes offli
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('dialog', { name: 'System Settings', exact: true })).toBeVisible()
-  await page.goto('/app/editor')
+  await page.goto('./app/editor')
   await expect(
     page.getByRole('textbox', { name: 'Code editor content', exact: true }),
   ).toBeVisible()
   expect(
-    await page.evaluate(async () => {
+    await page.evaluate(async (source) => {
       const image = new Image()
-      image.src = '/wallpapers/meadow.avif'
+      image.src = source
       await image.decode()
       return image.naturalWidth > 0
-    }),
+    }, new URL('wallpapers/meadow.avif', baseURL).href),
   ).toBe(true)
   await context.setOffline(false)
 })
 
 test('code editor context-menu edits use transactions and persist', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.goto('/app/editor')
+  await page.goto('./app/editor')
   const editor = page.getByRole('textbox', { name: 'Code editor content', exact: true })
   await editor.fill('const clipboard = true')
   await editor.press('ControlOrMeta+a')

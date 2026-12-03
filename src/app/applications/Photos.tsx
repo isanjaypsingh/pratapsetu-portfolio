@@ -3,6 +3,7 @@ import { ArrowLeft, Heart, Images, Mountain } from 'lucide-react'
 import { useFilesystemStore } from '../../store/filesystem'
 import { IconButton } from '../../shared/ui'
 import type { AppProps } from '../../types'
+import { assetUrl } from '../../lib/assetUrl'
 
 export default function Photos({ resourceId }: AppProps) {
   const nodes = useFilesystemStore((state) => state.nodes)
@@ -39,7 +40,7 @@ export default function Photos({ resourceId }: AppProps) {
       </div>
       {selected && photo?.kind === 'file' ? (
         <div className="photo-detail">
-          <img src={photo.content} alt={photo.name} />
+          <img src={assetUrl(photo.content)} alt={photo.name} />
           <IconButton
             label="Favorite this photo"
             onClick={() =>
@@ -65,7 +66,7 @@ export default function Photos({ resourceId }: AppProps) {
               (entry) =>
                 entry.kind === 'file' && (
                   <button key={entry.id} onClick={() => setSelected(entry.id)}>
-                    <img src={entry.content} alt={entry.name} />
+                    <img src={assetUrl(entry.content)} alt={entry.name} />
                     <span>
                       <Mountain size={14} />
                       {entry.name.replace('.jpg', '')}
